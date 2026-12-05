@@ -1,0 +1,26 @@
+# Local environments and configuration
+env/
+venv/
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# Local model artifacts
+*.pickle
+*.pkl
+*.joblib
+*.safetensors
+*.pt
+*.pth
+*.onnx
+model/

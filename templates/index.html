@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Mental Health Screening</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .question {
+        margin-bottom: 15px;
+      }
+      button {
+        padding: 10px 20px;
+        background: #4caf50;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      #result {
+        margin-top: 20px;
+        padding: 10px;
+        background: #f0f0f0;
+      }
+      .condition-group {
+        border: 1px solid #ddd;
+        padding: 10px;
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Mental Health Screening</h1>
+    <form id="quizForm">
+      <!-- Depression (PHQ-9) -->
+      <div class="condition-group">
+        <h2>Depression</h2>
+        <div class="question">
+          <p>1. Little interest or pleasure in doing things?</p>
+          <select name="phq1">
+            <option value="0">Not at all</option>
+            <option value="1">Several days</option>
+            <option value="2">More than half the days</option>
+            <option value="3">Nearly every day</option>
+          </select>
+        </div>
+        <div class="question">
+          <p>2. Feeling down, depressed, or hopeless?</p>
+          <select name="phq2">
+            <option value="0">Not at all</option>
+            <option value="1">Several days</option>
+            <option value="2">More than half the days</option>
+            <option value="3">Nearly every day</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Anxiety (GAD-7) -->
+      <div class="condition-group">
+        <h2>Anxiety</h2>
+        <div class="question">
+          <p>1. Feeling nervous, anxious, or on edge?</p>
+          <select name="gad1">
+            <option value="0">Not at all</option>
+            <option value="1">Several days</option>
+            <option value="2">More than half the days</option>
+            <option value="3">Nearly every day</option>
+          </select>
+        </div>
+        <div class="question">
+          <p>2. Not being able to stop worrying?</p>
+          <select name="gad2">
+            <option value="0">Not at all</option>
+            <option value="1">Several days</option>
+            <option value="2">More than half the days</option>
+            <option value="3">Nearly every day</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PTSD (PCL-5) -->
+      <div class="condition-group">
+        <h2>PTSD</h2>
+        <div class="question">
+          <p>1. Repeated, disturbing memories of the event?</p>
+          <select name="pcl1">
+            <option value="0">Not at all</option>
+            <option value="1">A little</option>
+            <option value="2">Moderately</option>
+            <option value="3">Quite a bit</option>
+            <option value="4">Extremely</option>
+          </select>
+        </div>
+        <div class="question">
+          <p>2. Avoiding activities that remind you of the event?</p>
+          <select name="pcl2">
+            <option value="0">Not at all</option>
+            <option value="1">A little</option>
+            <option value="2">Moderately</option>
+            <option value="3">Quite a bit</option>
+            <option value="4">Extremely</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Suicide Risk (C-SSRS) -->
+      <div class="condition-group">
+        <h2>Suicide Risk</h2>
+        <div class="question">
+          <p>1. Thoughts of ending your life?</p>
+          <select name="cssrs1">
+            <option value="0">Never</option>
+            <option value="1">Rarely</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Very often</option>
+          </select>
+        </div>
+        <div class="question">
+          <p>2. Made plans to end your life?</p>
+          <select name="cssrs2">
+            <option value="0">Never</option>
+            <option value="1">Yes, but no plan</option>
+            <option value="2">Yes, with some plan</option>
+            <option value="3">Yes, with clear plan</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Addiction (AUDIT) -->
+      <div class="condition-group">
+        <h2>Addiction</h2>
+        <div class="question">
+          <p>1. How often do you have 6+ drinks on one occasion?</p>
+          <select name="audit1">
+            <option value="0">Never</option>
+            <option value="1">Monthly or less</option>
+            <option value="2">2-4 times/month</option>
+            <option value="3">2-3 times/week</option>
+            <option value="4">4+ times/week</option>
+          </select>
+        </div>
+        <div class="question">
+          <p>2. Failed to do what was expected due to drinking?</p>
+          <select name="audit2">
+            <option value="0">Never</option>
+            <option value="1">Less than monthly</option>
+            <option value="2">Monthly</option>
+            <option value="3">Weekly</option>
+            <option value="4">Daily/almost daily</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" onclick="submitQuiz()">Submit</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+      function submitQuiz() {
+        const form = document.getElementById("quizForm");
+        const data = new FormData(form);
+        const scores = {
+          phq1: parseInt(data.get("phq1")),
+          phq2: parseInt(data.get("phq2")),
+          gad1: parseInt(data.get("gad1")),
+          gad2: parseInt(data.get("gad2")),
+          pcl1: parseInt(data.get("pcl1")),
+          pcl2: parseInt(data.get("pcl2")),
+          cssrs1: parseInt(data.get("cssrs1")),
+          cssrs2: parseInt(data.get("cssrs2")),
+          audit1: parseInt(data.get("audit1")),
+          audit2: parseInt(data.get("audit2")),
+        };
+
+        fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(scores),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = `
+                    <h2>Recommendation</h2>
+                    <p>Based on your responses, you may benefit from the <strong>${data.condition.toUpperCase()}</strong> support community.</p>
+                    ${
+                      data.condition === "suicide_risk"
+                        ? '<p style="color:red;">⚠️ Please contact a crisis hotline immediately.</p>'
+                        : ""
+                    }
+                `;
+          });
+      }
+    </script>
+  </body>
+</html>

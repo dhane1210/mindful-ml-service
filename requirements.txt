@@ -1,0 +1,4 @@
+Flask==3.1.1
+Flask-Cors==6.0.1
+# Match the estimator's recorded serialization version.
+scikit-learn==1.6.1
